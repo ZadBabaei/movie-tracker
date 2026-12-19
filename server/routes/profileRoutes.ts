@@ -314,7 +314,7 @@ router.put("/", authenticate, async (req: Request, res: Response) => {
       }
     }
 
-    const user = await User.findByIdAndUpdate(userId, { $set: updateData }, { new: true, runValidators: true }).select(
+    const user = await User.findByIdAndUpdate(userId, { $set: updateData }, { returnDocument: "after", runValidators: true }).select(
       "-password -passwordResetToken -passwordResetExpires -__v +username +discoverable +shareWatchHistory"
     );
     if (!user) {
@@ -379,7 +379,7 @@ router.post("/avatar", authenticate, uploadLimiter, uploadAvatar, async (req: Re
     const user = await User.findByIdAndUpdate(
       req.user!.id,
       { avatar: result.secure_url },
-      { new: true }
+      { returnDocument: "after" }
     ).select("-password");
 
     res.json({ msg: "Avatar uploaded successfully", user });
@@ -402,7 +402,7 @@ router.delete("/avatar", authenticate, async (req: Request, res: Response) => {
     const user = await User.findByIdAndUpdate(
       req.user!.id,
       { avatar: "" },
-      { new: true }
+      { returnDocument: "after" }
     ).select("-password");
 
     res.json({ msg: "Avatar removed", user });
@@ -469,7 +469,7 @@ router.post("/complete-onboarding", authenticate, async (req: Request, res: Resp
     const user = await User.findByIdAndUpdate(
       req.user!.id,
       { firstLogin: false },
-      { new: true }
+      { returnDocument: "after" }
     ).select("-password");
 
     res.json({ msg: "Onboarding completed", user });

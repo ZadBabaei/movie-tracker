@@ -104,7 +104,7 @@ const run = async () => {
         $set: { name: member.name, avatar: member.avatar, firstLogin: false, provider: "local" },
         $setOnInsert: { password, tokenVersion: 0, role: "user" },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
     seededUsers.push(user);
   }
@@ -115,7 +115,7 @@ const run = async () => {
     const movie = await Movie.findOneAndUpdate(
       { imdbID: `demo-seed-${index + 1}` },
       { $set: { title, poster, vote_average: rating, addedBy: reviewUser._id } },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
     if (!movie) throw new Error(`Could not seed movie "${title}".`);
     movies.push(movie);
@@ -138,7 +138,7 @@ const run = async () => {
         },
         $setOnInsert: { movies: [], watchlist: [], pollHistory: [] },
       },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
     );
 
     seededGroupIds.push(group._id);

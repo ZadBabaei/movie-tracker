@@ -96,25 +96,21 @@ const userIntegrationSchema = new Schema<IUserIntegration>(
 userIntegrationSchema.index({ userId: 1, provider: 1 }, { unique: true });
 userIntegrationSchema.index({ provider: 1, status: 1 });
 
-userIntegrationSchema.pre("validate", function (next) {
+userIntegrationSchema.pre("validate", function () {
   // A normal query intentionally excludes the envelope. Skip cross-field
   // checks when it was not selected so unrelated document saves remain safe.
   if (!this.isNew && !this.isSelected("credentialEnvelope")) {
-    next();
     return;
   }
   if (this.status === "connected" && !this.credentialEnvelope) {
-    next(new Error("Connected integrations require a credential envelope."));
-    return;
+    throw new Error("Connected integrations require a credential envelope.");
   }
   if (
     (this.status === "disconnected" || this.status === "reauth_required") &&
     this.credentialEnvelope
   ) {
-    next(new Error(`${this.status} integrations cannot retain a credential envelope.`));
-    return;
+    throw new Error(`${this.status} integrations cannot retain a credential envelope.`);
   }
-  next();
 });
 
 const UserIntegration: Model<IUserIntegration> =

@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "test": "node --require ts-node/register --test --test-concurrency=1 \"tests/**/*.test.ts\"",
     "start": "node dist/index.js",
@@ -27,7 +30,7 @@
     "google-auth-library": "^10.6.2",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "8.24.7",
+    "mongoose": "9.13.6",
     "multer": "^2.1.1",
     "nodemailer": "^10.6.1",
     "openai": "^6.27.0",

@@ -111,7 +111,7 @@ const swapCredential = async (
   const swap = (upsert: boolean) =>
     UserIntegration.findOneAndUpdate(filter, update, {
       upsert,
-      new: false,
+      returnDocument: "before",
       runValidators: true,
     }).select("+credentialEnvelope");
 
@@ -199,7 +199,7 @@ export const createStremioIntegrationService = ({
         $set: { status: "disconnected" },
         $unset: { credentialEnvelope: 1, lastErrorCode: 1 },
       },
-      { new: false, runValidators: true }
+      { returnDocument: "before", runValidators: true }
     ).select("+credentialEnvelope");
 
     let remoteRevocationConfirmed = false;

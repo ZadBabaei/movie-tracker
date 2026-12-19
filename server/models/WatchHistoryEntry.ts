@@ -140,10 +140,9 @@ watchHistoryEntrySchema.index(
   { partialFilterExpression: { mediaType: "tv_episode" } }
 );
 
-watchHistoryEntrySchema.pre("validate", function (next) {
+watchHistoryEntrySchema.pre("validate", function () {
   if (this.scope === "group" && !this.groupId) {
-    next(new Error("Group history entries require a groupId."));
-    return;
+    throw new Error("Group history entries require a groupId.");
   }
   if (this.scope === "personal") this.groupId = undefined;
   if (!this.participants?.length) this.participants = [this.createdBy];
@@ -152,14 +151,11 @@ watchHistoryEntrySchema.pre("validate", function (next) {
   // malformed write never becomes a half-movie/half-episode row.
   const mediaType = resolveMediaType(this.mediaType);
   if (mediaType === "movie" && this.tv) {
-    next(new Error("Movie history entries cannot carry TV episode data."));
-    return;
+    throw new Error("Movie history entries cannot carry TV episode data.");
   }
   if (mediaType === "tv_episode" && this.movieId) {
-    next(new Error("TV episode history entries cannot reference a movie."));
-    return;
+    throw new Error("TV episode history entries cannot reference a movie.");
   }
-  next();
 });
 
 const WatchHistoryEntry: Model<IWatchHistoryEntry> =
