@@ -11,6 +11,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "mongodb": "^6.13.0"
+    "mongodb": "^7.9.1"
   }
 }
